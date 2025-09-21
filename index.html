@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kejutan Ulang Tahun</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: #333;
+      text-align: center;
+      padding: 2em;
+      overflow: hidden;
+      transition: background 1s ease;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .btn {
+      background-color: #ff3399;
+      color: white;
+      padding: 14px 28px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      margin-top: 30px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #d10073;
+    }
+
+    .message {
+      font-size: 1.2em;
+      margin: 1em 0;
+      animation: fadeIn 1s ease-in forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .footer {
+      margin-top: 2em;
+      font-size: 0.9em;
+      color: #555;
+    }
+
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+
+  <!-- Bagian Kejutan -->
+  <div id="intro">
+    <h1>🎁 Ada sesuatu untukmu!</h1>
+    <button class="btn" onclick="tampilkanKejutan()">Klik untuk Kejutan 🎉</button>
+  </div>
+
+  <!-- Bagian Ucapan -->
+  <div id="kejutan" class="hidden">
+    <h1>🎉 Selamat Ulang Tahun, <span id="nama">FERONIKA FERLIN</span>! 🎉</h1>
+
+    <div class="message">Semoga harimu penuh kebahagiaan dan senyuman. 😊</div>
+    <div class="message">Tetaplah bersinar dan menjadi inspirasi bagi semua. 🌟</div>
+    <div class="message">Hari ini adalah milikmu — nikmati sepenuhnya! 🎁</div>
+    <div class="message">SALAM UNTUK HTS MU</div>
+
+    <button class="btn" onclick="kirimWhatsapp()">📤 maaf baru bisa kasih ini</button>
+
+    <div class="footer">— Dari aku yang selalu mendoakan yang terbaik untukmu 💖</div>
+  </div>
+
+  <script>
+    const nomorWhatsApp = ""; // Ganti dengan nomor tujuan kamu
+
+    function tampilkanKejutan() {
+      const nama = prompt("Masukkan nama orang yang berulang tahun:");
+      document.getElementById("nama").textContent = nama || "FERONIKA FERLIN";
+
+      document.getElementById("intro").classList.add("hidden");
+      document.getElementById("kejutan").classList.remove("hidden");
+
+      document.body.style.background = "linear-gradient(135deg, #ccf2ff, #fceabb)";
+    }
+
+    function kirimWhatsapp() {
+      const nama = document.getElementById("nama").textContent;
+      const pesan = `🎉 Selamat Ulang Tahun, ${nama}! 🎉%0A
+Semoga harimu penuh kebahagiaan dan senyuman. 😊%0A
+Tetaplah bersinar dan menjadi inspirasi bagi semua. 🌟%0A
+Hari ini adalah milikmu — nikmati sepenuhnya! 🎁%0A
+jangan emosian main roblox. %0A
+%0A— Dari aku yang selalu mendoakan yang terbaik untukmu 💖`;
+
+      const url = `https://wa.me/${1}?text=${encodeURIComponent(pesan)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+
+</body>
+</html>
+
